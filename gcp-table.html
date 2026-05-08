@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GCP Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="gcp-table.css">
+</head>
+<body>
+
+  <div class="wrap">
+    <h2 class="sr-only">Tabela de serviços do Google Cloud Platform organizados por categoria</h2>
+
+    <div class="top-bar">
+      <input type="search" id="q" placeholder="Buscar serviço, característica..." />
+      <button id="theme-toggle" class="theme-btn" aria-label="Alternar tema" title="Alternar modo claro/escuro">
+        <i class="ti ti-sun" id="theme-icon"></i>
+      </button>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="count" id="count"></div>
+
+    <div class="tbl-wrap">
+      <table>
+        <colgroup><col class="col-toggle"/><col/><col/><col/><col/><col/></colgroup>
+        <thead>
+          <tr>
+            <th></th>
+            <th>Categoria</th>
+            <th>Serviço</th>
+            <th>Para que serve</th>
+            <th>Características</th>
+            <th>Quando usar</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <p id="empty" class="empty" style="display:none">
+      <i class="ti ti-search-off" aria-hidden="true"></i>
+      Nenhum resultado encontrado.
+    </p>
+  </div>
+
+  <script src="gcp-table.js"></script>
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const btn  = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const PREF = 'gcp-theme';
+
+      function applyTheme(theme) {
+        html.setAttribute('data-theme', theme);
+        icon.className = theme === 'light' ? 'ti ti-moon' : 'ti ti-sun';
+        btn.title = theme === 'light' ? 'Mudar para modo escuro' : 'Mudar para modo claro';
+        localStorage.setItem(PREF, theme);
+      }
+
+      // Restore saved preference or follow OS
+      const saved = localStorage.getItem(PREF);
+      const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      applyTheme(saved || (osDark ? 'dark' : 'light'));
+
+      btn.addEventListener('click', () => {
+        const current = html.getAttribute('data-theme');
+        applyTheme(current === 'light' ? 'dark' : 'light');
+      });
+    })();
+  </script>
+</body>
+</html>
